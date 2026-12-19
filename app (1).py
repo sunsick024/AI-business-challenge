@@ -16,6 +16,8 @@ def load_files():
     info = joblib.load("lastchance_info.pkl")
     return model, info
 
+import sklearn
+st.write("실제 sklearn 버전:", sklearn.__version__)
 model, info = load_files()
 
 st.title("📦 LastChance AI")
