@@ -9,6 +9,28 @@ st.set_page_config(
     page_icon="📦",
     layout="wide"
 )
+def check_password():
+    if st.session_state.get("authenticated", False):
+        return True
+
+    st.title("🔒 LastChance AI")
+    password = st.text_input(
+        "서비스 접속 비밀번호",
+        type="password"
+    )
+
+    if st.button("로그인"):
+        if password == st.secrets["APP_PASSWORD"]:
+            st.session_state["authenticated"] = True
+            st.rerun()
+        else:
+            st.error("비밀번호가 올바르지 않습니다.")
+
+    return False
+
+
+if not check_password():
+    st.stop()
 
 @st.cache_resource
 def load_files():
